@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#176b62">
+  <meta name="theme-color" content="#105e5c">
   <meta name="description" content="旅行の条件を選ぶだけで、AIに相談するための旅行プラン作成プロンプトを自動生成する無料ツールです。">
   <title>旅コンシェルジュ｜AI旅行プラン作成</title>
   <link rel="manifest" href="./manifest.webmanifest">
@@ -11,160 +11,90 @@
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <header class="hero">
-    <div class="hero-inner">
-      <div class="brand"><span class="brand-mark">✦</span><span>旅コンシェルジュ</span></div>
-      <p class="eyebrow">YOUR PERSONAL TRAVEL PLANNER</p>
-      <h1>次の旅を、<br><em>もっと自由に。</em></h1>
-      <p class="hero-copy">AIに相談して旅程表を作成。旅行の準備や共有まで、ひとつのアプリで。</p>
-      <div class="hero-pills"><span>✓ 登録不要</span><span>✓ スマホ対応</span></div>
-      <p style="margin:16px 0 0;position:relative;z-index:2"><a href="https://www.ikuji.syumiwa.com/旅コンシェルジュの使い方｜無料でai旅行プランを/" target="_blank" rel="noopener noreferrer" style="display:inline-block;color:#11685f;text-decoration:underline;text-decoration-color:#11685f;text-underline-offset:4px;font-weight:700;font-size:.94rem">📖 使い方・実践例をブログで見る ↗</a></p>
-    </div>
-    <div class="hero-art" aria-hidden="true">
-      <div class="sun"></div><div class="mountain mountain-back"></div><div class="mountain mountain-front"></div>
-      <div class="lake"></div><div class="tree tree-one">♣</div><div class="tree tree-two">♣</div>
-      <div class="plane">✈</div>
-    </div>
-  </header>
+  <header class="mast"><svg width="31" height="31" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="16" cy="16" r="14"/><path d="M22 9L18 18L9 23L14 14Z" stroke="#af7927" fill="#fcf0d6"/></svg><h1>旅コンシェルジュ</h1><a href="https://www.ikuji.syumiwa.com/旅コンシェルジュの使い方｜無料でai旅行プランを/" target="_blank" rel="noopener">使い方 ↗</a></header>
 
   <nav class="tc-main-nav" aria-label="機能を切り替える">
     <div class="tc-main-nav-inner" role="tablist" aria-label="旅コンシェルジュの機能">
-      <button type="button" class="tc-nav-button is-active" role="tab" id="tab-ai" aria-selected="true" aria-controls="view-ai" data-view="ai"><span class="tc-nav-icon">☏</span><span>AI相談</span></button>
-      <button type="button" class="tc-nav-button" role="tab" id="tab-schedule" aria-selected="false" aria-controls="view-schedule" data-view="schedule"><span class="tc-nav-icon">▦</span><span>旅程表</span></button>
-      <button type="button" class="tc-nav-button" role="tab" id="tab-prepare" aria-selected="false" aria-controls="view-prepare" data-view="prepare"><span class="tc-nav-icon">☑</span><span>旅行準備</span></button>
-      <button type="button" class="tc-nav-button" role="tab" id="tab-plans" aria-selected="false" aria-controls="view-plans" data-view="plans"><span class="tc-nav-icon">▱</span><span>保存一覧</span></button>
+      <button type="button" class="tc-nav-button is-active" role="tab" id="tab-ai" aria-selected="true" aria-controls="view-ai" data-view="ai"><span>AI相談</span></button>
+      <button type="button" class="tc-nav-button" role="tab" id="tab-schedule" aria-selected="false" aria-controls="view-schedule" data-view="schedule"><span>旅程表</span></button>
+      <button type="button" class="tc-nav-button" role="tab" id="tab-prepare" aria-selected="false" aria-controls="view-prepare" data-view="prepare"><span>旅行準備</span></button>
+      <button type="button" class="tc-nav-button" role="tab" id="tab-plans" aria-selected="false" aria-controls="view-plans" data-view="plans"><span>保存一覧</span></button>
     </div>
   </nav>
   <main class="container">
     <div id="view-ai" class="tc-view" role="tabpanel" aria-labelledby="tab-ai">
-    <section class="intro">
-      <div><span class="step-label">PLAN YOUR TRIP</span><h2>どんな旅行にしますか？</h2></div>
-      <p>決まっていない項目は空欄や「おまかせ」のままで大丈夫です。</p>
-    </section>
-
-    <form id="tripForm">
-      <section class="panel">
-        <div class="section-heading"><span class="number">01</span><div><h3>旅行の基本情報</h3><p>行き先や日程など、決まっている範囲で入力してください。</p></div></div>
-        <div class="form-grid">
-          <label>旅行先
-            <input id="destination" type="text" placeholder="例：軽井沢、沖縄、北海道（空欄ならAIに提案してもらう）">
-          </label>
-          <label>旅行先の範囲
+    <div class="meter"><div><i></i></div><b id="counter">1 / 3</b></div><div class="scene"><h2 tabindex="-1">どこへ<br>行きますか？</h2></div>
+<form id="tripForm">
+<section id="basics"><label>旅行先
+            <input id="destination" type="text" placeholder="例：沖縄、軽井沢（空欄ならAIが提案）">
+          </label><div class="row"><label>旅行先の範囲
             <select id="area"><option value="国内旅行">国内旅行</option><option value="海外旅行">海外旅行</option><option value="国内・海外どちらも候補">国内・海外どちらも候補</option></select>
-          </label>
-          <label>出発地
+          </label><label>出発地
             <input id="departure" type="text" placeholder="例：東京都、東京駅、横浜市">
-          </label>
-          <label>出発日
+          </label></div><div class="row"><label>出発日
             <input id="startDate" type="date" aria-describedby="dateHelp">
-          </label>
-          <label>帰着日
+          </label><label>帰着日
             <input id="endDate" type="date" aria-describedby="dateHelp">
-          </label>
-          <label>日程
+          </label></div><label>日程
             <select id="duration"><option value="未定・提案してほしい" selected>未定・提案してほしい</option><option value="日帰り">日帰り</option><option value="1泊2日">1泊2日</option><option value="2泊3日">2泊3日</option><option value="3泊4日">3泊4日</option><option value="4泊以上">4泊以上</option></select>
             <span id="dateHelp" class="field-help">日付を両方選ぶと泊数を自動計算します。日程が未定なら、日付は空欄のままで大丈夫です。</span>
-          </label>
-        </div>
-      </section>
-
-      <section class="panel">
-        <div class="section-heading"><span class="number">02</span><div><h3>誰と、どんな旅？</h3><p>旅行のスタイルを選択してください（複数選択できます）。</p></div></div>
-        <div class="choice-grid" id="styles">
-          <label class="choice"><input type="checkbox" value="家族旅行"><span>👨‍👩‍👧 家族旅行</span></label>
-          <label class="choice"><input type="checkbox" value="子連れ旅行"><span>🧸 子連れ旅行</span></label>
-          <label class="choice"><input type="checkbox" value="三世代旅行"><span>👵 三世代旅行</span></label>
-          <label class="choice"><input type="checkbox" value="カップル・夫婦旅行"><span>♡ カップル・夫婦</span></label>
-          <label class="choice"><input type="checkbox" value="友人との旅行"><span>✧ 友人との旅行</span></label>
-          <label class="choice"><input type="checkbox" value="ひとり旅"><span>🎒 ひとり旅</span></label>
-          <label class="choice"><input type="checkbox" value="記念日旅行"><span>🎉 記念日旅行</span></label>
-          <label class="choice"><input type="checkbox" value="初めての土地への旅行"><span>🧭 初めての土地</span></label>
-        </div>
-        <div class="form-grid three">
-          <label>大人
+          </label><div class="row"><label>大人
             <select id="adults"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option value="9人以上">9人以上</option></select>
-          </label>
-          <label>子ども
+          </label><label>子ども
             <select id="children"><option value="0人">0人</option><option>1人</option><option>2人</option><option>3人</option><option>4人</option><option value="5人以上">5人以上</option></select>
-          </label>
-          <label>子どもの年齢
+          </label></div><div id="kidAge"><label>子どもの年齢
             <input id="ages" type="text" placeholder="例：5歳、8歳">
-          </label>
-        </div>
-      </section>
-
-      <section class="panel">
-        <div class="section-heading"><span class="number">03</span><div><h3>予算・移動・宿泊</h3><p>希望に近いプランを考えるための条件です。</p></div></div>
-        <div class="form-grid">
-          <label>予算（旅行全体）
+          </label></div><button type="button" class="primary-button next" id="forward">次へ　→</button><p class="hint">次は旅の楽しみや予算を選びます</p></section>
+<section id="wishes" hidden><div class="subtitle">旅でしたいこと　<small>複数選択可</small></div><div class="choice-grid" id="interests">
+          <label class="choice"><input type="checkbox" value="観光・名所巡り"><span>観光・名所</span></label>
+          <label class="choice"><input type="checkbox" value="自然・絶景"><span>自然・絶景</span></label>
+          <label class="choice"><input type="checkbox" value="温泉・リラックス"><span>温泉・癒やし</span></label>
+          <label class="choice"><input type="checkbox" value="テーマパーク・遊園地"><span>テーマパーク</span></label>
+          <label class="choice"><input type="checkbox" value="グルメ・食べ歩き"><span>グルメ</span></label>
+          <label class="choice"><input type="checkbox" value="買い物"><span>買い物</span></label>
+          <label class="choice"><input type="checkbox" value="体験・アクティビティ"><span>体験・アクティビティ</span></label>
+          <label class="choice"><input type="checkbox" value="ゆったり過ごす"><span>ゆったり</span></label>
+          <label class="choice"><input type="checkbox" value="写真映えスポット"><span>写真映え</span></label>
+          <label class="choice"><input type="checkbox" value="歴史・文化"><span>歴史・文化</span></label>
+        </div><div class="row"><label>予算
             <select id="budget"><option value="指定なし">指定なし</option><option>3万円以内</option><option>5万円以内</option><option>10万円以内</option><option>15万円以内</option><option>20万円以内</option><option>30万円以内</option><option>50万円以内</option><option>50万円以上</option></select>
-          </label>
-          <label>予算の基準
+          </label><label>予算の基準
             <select id="budgetBasis"><option value="総額">総額</option><option value="1人あたり">1人あたり</option><option value="指定なし">指定なし</option></select>
-          </label>
-          <label>主な移動手段
+          </label></div><details><summary>誰と、どんな旅？</summary><div class="choice-grid" id="styles">
+          <label class="choice"><input type="checkbox" value="家族旅行"><span>家族旅行</span></label>
+          <label class="choice"><input type="checkbox" value="子連れ旅行"><span>子連れ旅行</span></label>
+          <label class="choice"><input type="checkbox" value="三世代旅行"><span>三世代旅行</span></label>
+          <label class="choice"><input type="checkbox" value="カップル・夫婦旅行"><span>カップル・夫婦</span></label>
+          <label class="choice"><input type="checkbox" value="友人との旅行"><span>友人との旅行</span></label>
+          <label class="choice"><input type="checkbox" value="ひとり旅"><span>ひとり旅</span></label>
+          <label class="choice"><input type="checkbox" value="記念日旅行"><span>記念日旅行</span></label>
+          <label class="choice"><input type="checkbox" value="初めての土地への旅行"><span>初めての土地</span></label>
+        </div></details><details><summary>移動・宿泊・食事</summary><div class="row"><label>主な移動手段
             <select id="transport"><option>おまかせ</option><option>自家用車・レンタカー</option><option>電車・新幹線</option><option>飛行機</option><option>バス</option><option>徒歩・公共交通機関</option><option>複数を組み合わせる</option></select>
-          </label>
-          <label>宿泊の希望
+          </label><label>宿泊の希望
             <select id="stay"><option>おまかせ</option><option>ホテル</option><option>旅館・温泉宿</option><option>リゾートホテル</option><option>コテージ・貸別荘</option><option>キャンプ・グランピング</option><option>宿泊なし（日帰り）</option></select>
-          </label>
-          <label>宿泊施設の希望・条件
+          </label></div><label>宿泊施設の希望・条件
             <input id="stayWish" type="text" placeholder="例：子ども向け施設、和室、朝食付き">
-          </label>
-          <label>食事の希望
+          </label><label>食事の希望
             <input id="food" type="text" placeholder="例：地元グルメ、子ども向けメニュー、アレルギー配慮">
-          </label>
-        </div>
-      </section>
-
-      <section class="panel">
-        <div class="section-heading"><span class="number">04</span><div><h3>旅でしたいこと・こだわり</h3><p>重視したいことを選び、自由な希望も追加できます。</p></div></div>
-        <div class="choice-grid" id="interests">
-          <label class="choice"><input type="checkbox" value="観光・名所巡り"><span>🏯 観光・名所</span></label>
-          <label class="choice"><input type="checkbox" value="自然・絶景"><span>🏞 自然・絶景</span></label>
-          <label class="choice"><input type="checkbox" value="温泉・リラックス"><span>♨ 温泉・癒やし</span></label>
-          <label class="choice"><input type="checkbox" value="テーマパーク・遊園地"><span>🎢 テーマパーク</span></label>
-          <label class="choice"><input type="checkbox" value="グルメ・食べ歩き"><span>🍽 グルメ</span></label>
-          <label class="choice"><input type="checkbox" value="買い物"><span>🛍 買い物</span></label>
-          <label class="choice"><input type="checkbox" value="体験・アクティビティ"><span>🚣 体験・アクティビティ</span></label>
-          <label class="choice"><input type="checkbox" value="ゆったり過ごす"><span>☕ ゆったり</span></label>
-          <label class="choice"><input type="checkbox" value="写真映えスポット"><span>📷 写真映え</span></label>
-          <label class="choice"><input type="checkbox" value="歴史・文化"><span>⛩ 歴史・文化</span></label>
-        </div>
-        <div class="form-grid">
-          <label>旅行のペース
+          </label></details><details><summary>旅行のペース・配慮事項・その他</summary><label>旅行のペース
             <select id="pace"><option>バランスよく</option><option>ゆったり・余裕を持って</option><option>できるだけ多く観光したい</option><option>子どもや高齢者に無理のないペース</option></select>
-          </label>
-          <label>避けたいこと・配慮事項
+          </label><label>避けたいこと・配慮事項
             <input id="avoid" type="text" placeholder="例：長時間の運転、階段が多い場所、混雑">
-          </label>
-        </div>
-        <label class="full-label">その他の希望・補足
+          </label><label class="full-label">その他の希望・補足
           <textarea id="extra" rows="3" placeholder="例：初日は午後到着。最終日は早めに帰宅したい。雨の日の候補も知りたい。"></textarea>
-        </label>
-      </section>
-
-      <section class="panel output-panel">
-        <div class="section-heading"><span class="number">05</span><div><h3>AIへの相談内容を作成</h3><p>入力内容をもとに、旅行のプロとして回答してもらう指示文を作ります。</p></div></div>
-        <div class="output-options">
-          <label>AIへの依頼の詳しさ
+        </label></details><details><summary>AIへの依頼内容・最新情報</summary><label>AIへの依頼の詳しさ
             <select id="detail"><option value="詳しく">詳しく（おすすめ）</option><option value="要点を簡潔に">要点を簡潔に</option></select>
-          </label>
-          <label>最新情報の扱い
+          </label><label>最新情報の扱い
             <select id="research"><option value="可能ならWeb検索を使って最新情報を確認">Web検索で最新情報を確認してほしい</option><option value="検索機能が使えない場合は、未確認情報を明確に区別">検索できる範囲で確認してほしい</option></select>
-          </label>
-        </div>
-        <button class="primary-button" type="submit"><span>✦</span> AIへの相談文を作成する</button>
-        <div id="result" class="result hidden" aria-live="polite">
-          <div class="result-head"><div><span class="step-label">YOUR PROMPT IS READY</span><h3>旅行プランの相談文ができました</h3></div><span class="ready-mark">✓</span></div>
-          <p class="result-note">下の文章をAIに渡してください。ChatGPTなどのAIサービスで、Web検索機能が使える場合は有効にすると便利です。</p>
-          <textarea id="promptOutput" rows="18" readonly></textarea>
+          </label></details><button type="submit" class="primary-button next">相談文を作る　→</button><button type="button" class="minor" id="backTrip">戻る</button></section><div id="result" class="result hidden" aria-live="polite">
+          <div id="recap"></div><button type="button" class="minor" id="editTrip">条件を編集</button><label for="promptOutput">AIへの相談文</label><textarea id="promptOutput" rows="18" readonly></textarea>
           <div class="button-row">
-            <button type="button" class="primary-button" id="copyButton">▣ プロンプトをコピー</button>
+            <button type="button" class="primary-button" id="copyButton">相談文をコピー</button>
             <button type="button" class="secondary-button" id="shareButton">共有する</button>
           </div>
-<div class="ai-choice">
-            <h4>STEP 1｜使いたいAIを選んでください</h4>
+<p id="copyStatus" class="status" role="status"></p><div class="ai-choice">
+            <h4>使いたいAIを選んでください</h4>
             <p>先にプロンプトをコピーしてから、普段お使いのAIを開いて貼り付けてください。</p>
             <div class="ai-links">
               <a class="ai-link" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer"><span class="ai-name">ChatGPT</span><span class="ai-open">開く ↗</span></a>
@@ -172,17 +102,16 @@
               <a class="ai-link" href="https://copilot.microsoft.com/" target="_blank" rel="noopener noreferrer"><span class="ai-name">Microsoft Copilot</span><span class="ai-open">開く ↗</span></a>
             </div>
           </div>
-<div class="tc-next-step"><strong>STEP 2｜AIの回答を受け取ったら</strong><p>① AIに相談文を貼り付けて送信 → ② 回答全文をコピー → ③ 下のボタンから「旅程表」に進んで貼り付けます。</p><button type="button" id="goScheduleFromAI" class="secondary-button">回答をコピーできたら「旅程表」へ進む →</button></div>
+<div class="tc-next-step"><strong>AIの回答を受け取ったら</strong><p>① AIに相談文を貼り付けて送信 → ② 回答全文をコピー → ③ 下のボタンから「旅程表」に進んで貼り付けます。</p><button type="button" id="goScheduleFromAI" class="secondary-button">回答をコピーできたら「旅程表」へ進む →</button></div>
           <p class="small-note">AIサービスによって回答の内容やWeb検索機能、利用条件が異なります。コピーした相談文は、どのサービスにも貼り付けて利用できます。</p>
-          <p id="copyStatus" class="status" role="status"></p>
+          
         </div>
-      </section>
-    </form>
+      <div class="draft"><span id="draftStatus" role="status">相談条件はこのブラウザに自動保存されます</span><button type="button" id="clearTrip" class="minor">相談条件をリセット</button></div></form>
 
 
     </div>
     <div id="tcUpdateBanner" class="tc-update-banner" role="status" hidden>新しいバージョンがあります。<button type="button" id="tcUpdateButton">最新版に更新</button></div><section class="tc-workspace" id="plannerWorkspace" aria-labelledby="plannerHeading">
-      <div class="tc-workspace-heading"><span class="step-label">TRAVEL CONCIERGE 2.15</span><h2 id="plannerHeading">旅行プランを、旅のしおりまで。</h2><p>AIの回答を貼り付けて旅程表に変換。編集・保存・地図・カレンダー・家族との共有まで、無料で利用できます。</p></div>
+      <div class="tc-workspace-heading"><span class="step-label">TRAVEL CONCIERGE</span><h2 id="plannerHeading">旅行プランを、旅のしおりまで。</h2><p>AIの回答を貼り付けて旅程表に変換。編集・保存・地図・カレンダー・家族との共有まで、無料で利用できます。</p></div>
       <p class="tc-current-plan" id="currentPlanBanner">まず「AI相談」から始めましょう。旅程表は自動で作成できます。 <button type="button" id="goPlans" class="tc-inline-link">保存一覧を開く</button></p>
       <div id="view-plans" class="tc-view" role="tabpanel" aria-labelledby="tab-plans">
       <section class="panel" id="tcPlans"><div class="section-heading"><span class="number">A</span><div><h3>旅行プランの保存・管理</h3><p>この端末のブラウザに保存します。機種変更前にはバックアップを保存してください。</p></div></div>
@@ -236,3 +165,4 @@
   <script src="./navigation.js"></script>
 </body>
 </html>
+

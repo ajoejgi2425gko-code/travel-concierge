@@ -112,10 +112,11 @@ function buildPrompt() {
 
 form.addEventListener('submit', (e) => {
   e.preventDefault();
+  if (!$('basics').hidden) { $('forward').click(); return; }
   $('promptOutput').value = buildPrompt();
   $('result').classList.remove('hidden');
   $('copyStatus').textContent = '';
-  $('result').scrollIntoView({behavior: 'smooth', block: 'start'});
+  tripStage(3);
 });
 
 $('copyButton').addEventListener('click', async () => {
@@ -149,3 +150,52 @@ $('shareButton').addEventListener('click', async () => {
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   window.addEventListener('load', async () => {try{const reg=await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});let refreshing=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!refreshing){refreshing=true;location.reload();}});const showUpdate=()=>{const el=document.getElementById('tcUpdateBanner');if(el)el.hidden=false;};if(reg.waiting&&navigator.serviceWorker.controller)showUpdate();reg.addEventListener('updatefound',()=>{const w=reg.installing;if(w)w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)showUpdate();});});document.getElementById('tcUpdateButton')?.addEventListener('click',()=>{if(reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'});else reg.update();});reg.update().catch(()=>{});}catch{}});
 }
+
+
+function tripStage(n,focus=true){
+ $('basics').hidden=n!==1
+ $('wishes').hidden=n!==2
+ $('result').classList.toggle('hidden',n!==3)
+ $('counter').textContent=n+' / 3'
+ document.querySelector('.meter i').style.width=n*100/3+'%'
+ const scene=document.querySelector('.scene'),title=scene.querySelector('h2')
+ scene.style.backgroundPosition='center '+(n-1)*50+'%'
+ title.innerHTML=['どこへ<br>行きますか？','旅の楽しみは<br>何ですか？','相談文が<br>できました'][n-1]
+ if(n===3)$('recap').textContent=[value('destination')||'行き先はおまかせ',value('duration'),checked('interests').join('・')].filter(Boolean).join(' ／ ')
+ if(focus){title.focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'})}
+}
+(()=>{
+ const key='travel-concierge-draft-v3'
+ const inputs=Array.from(form.querySelectorAll('select,input,textarea:not([readonly])'))
+ const name=x=>x.id||x.closest('.choice-grid').id+':'+x.value
+ function refresh(){
+  $('kidAge').hidden=value('children')==='0人'&&!value('ages')
+  for(const el of form.querySelectorAll('details')){
+   const num=el.querySelectorAll('input:checked').length
+   el.querySelector('summary').dataset.total=num?'（'+num+'件）':''
+  }
+ }
+ function save(){
+  refresh()
+  try{localStorage.setItem(key,JSON.stringify(Object.fromEntries(inputs.map(x=>[name(x),x.type==='checkbox'?x.checked:x.value]))))
+  $('draftStatus').textContent='相談条件をこのブラウザに保存しました'}catch{$('draftStatus').textContent='この環境では相談条件を保存できません'}
+ }
+ try{
+  const saved=JSON.parse(localStorage.getItem(key))
+  if(saved){for(const x of inputs){
+   const v=saved[name(x)]
+   if(x.type==='checkbox')x.checked=v===true
+   else if(typeof v==='string'&&(x.tagName!=='SELECT'||[...x.options].some(o=>o.value===v)))x.value=v
+  }
+  $('draftStatus').textContent='前回の相談条件を復元しました'}
+ }catch{}
+ updateDurationFromDates();refresh();tripStage(1,false)
+ form.addEventListener('input',save);form.addEventListener('change',save)
+ $('forward').onclick=()=>{updateDurationFromDates();if(form.reportValidity()){save();tripStage(2)}}
+ $('backTrip').onclick=$('editTrip').onclick=()=>tripStage(1)
+ $('clearTrip').onclick=()=>{
+  if(!confirm('相談条件を消去しますか？ 保存済みの旅行プランは残ります。'))return
+  form.reset();$('promptOutput').value='';updateDurationFromDates();refresh();tripStage(1)
+  try{localStorage.removeItem(key);$('draftStatus').textContent='相談条件をリセットしました'}catch{$('draftStatus').textContent='保存内容を削除できませんでした'}
+ }
+})()
