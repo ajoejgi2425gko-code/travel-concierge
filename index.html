@@ -3,15 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#105e5c">
+  <meta name="theme-color" content="#305e48">
   <meta name="description" content="旅行の条件を選ぶだけで、AIに相談するための旅行プラン作成プロンプトを自動生成する無料ツールです。">
   <title>旅コンシェルジュ｜AI旅行プラン作成</title>
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="icon" href="./kotora-192.png"><link rel="apple-touch-icon" href="./kotora-192.png">
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <header class="mast"><svg width="31" height="31" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="16" cy="16" r="14"/><path d="M22 9L18 18L9 23L14 14Z" stroke="#af7927" fill="#fcf0d6"/></svg><h1>旅コンシェルジュ</h1><a href="https://www.ikuji.syumiwa.com/旅コンシェルジュの使い方｜無料でai旅行プランを/" target="_blank" rel="noopener">使い方 ↗</a></header>
+  <header class="mast"><h1><button type="button" aria-haspopup="dialog" commandfor="profile" command="show-modal" id="about" aria-label="旅コンシェルジュ・ことらのプロフィールを開く"><img src="./kotora-192.png" alt="">旅コンシェルジュ</button></h1><button id="tripHelp" type="button" aria-label="使い方" aria-haspopup="dialog" commandfor="howTo" command="show-modal">?</button></header>
+<dialog id="profile" aria-labelledby="profileTitle"><img src="./kotora-192.png" alt=""><h2 id="profileTitle">カワウソのことら</h2><b>ことパパの見習いコンシェルジュ</b><p>旅行と読書が大好き。黄色い帽子が目印だよ。地図を広げて、きみだけの旅のしおりを一緒に作ろう！</p><form method="dialog"><button class="main">閉じる</button></form></dialog>
+<dialog id="howTo" aria-labelledby="howTitle"><h2 id="howTitle">旅のしおりを作るには</h2>
+<p><b>① AI相談</b><br>日程や希望を選び、相談文をコピーしてAIに貼り付けます。自動送信はしません。</p>
+<p><b>② 旅程表</b><br>AIの回答を取り込むか、自分で予定を追加します。</p>
+<p><b>③ 旅行準備</b><br>持ち物を確認し、しおりを印刷・共有できます。</p>
+<p><b>④ 保存一覧</b><br>旅のプランを切り替えられます。端末を変える前にバックアップを取ってね。</p>
+<a href="https://www.ikuji.syumiwa.com/旅コンシェルジュの使い方｜無料でai旅行プランを/" target="_blank" rel="noopener">使い方 ↗</a><form method="dialog"><button class="main">閉じる</button></form></dialog>
 
   <nav class="tc-main-nav" aria-label="機能を切り替える">
     <div class="tc-main-nav-inner" role="tablist" aria-label="旅コンシェルジュの機能">
@@ -23,7 +30,7 @@
   </nav>
   <main class="container">
     <div id="view-ai" class="tc-view" role="tabpanel" aria-labelledby="tab-ai">
-    <div class="meter"><div><i></i></div><b id="counter">1 / 3</b></div><div class="scene"><h2 tabindex="-1">どこへ<br>行きますか？</h2></div>
+    <div class="scene"><div class="bubble"><button id="meet" type="button" aria-haspopup="dialog" commandfor="profile" command="show-modal">ことら</button><h2 tabindex="-1">どこへ旅に出ようか？</h2></div></div><div class="meter"><div><i></i></div><b id="counter">1 / 3</b></div>
 <form id="tripForm">
 <section id="basics"><label>旅行先
             <input id="destination" type="text" placeholder="例：沖縄、軽井沢（空欄ならAIが提案）">
@@ -160,7 +167,14 @@
   </main>
 
   <footer><div class="brand"><span class="brand-mark">✦</span><span>旅コンシェルジュ</span></div><p>旅行の計画を、もっと楽しく。</p><small>このアプリはAIへの相談文を作成するツールです。AIサービスの利用条件・料金は各サービスの案内をご確認ください。</small></footer>
-  <script src="./app.js"></script>
+  <script>
+if (!('commandForElement' in HTMLButtonElement.prototype)) {
+  for (const button of document.querySelectorAll('[command="show-modal"]')) {
+    button.addEventListener('click', () => document.getElementById(button.getAttribute('commandfor')).showModal())
+  }
+}
+</script>
+<script src="./app.js"></script>
   <script src="./planner.js"></script>
   <script src="./navigation.js"></script>
 </body>

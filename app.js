@@ -160,7 +160,7 @@ function tripStage(n,focus=true){
  document.querySelector('.meter i').style.width=n*100/3+'%'
  const scene=document.querySelector('.scene'),title=scene.querySelector('h2')
  scene.style.backgroundPosition='center '+(n-1)*50+'%'
- title.innerHTML=['どこへ<br>行きますか？','旅の楽しみは<br>何ですか？','相談文が<br>できました'][n-1]
+ title.textContent=['どこへ旅に出ようか？','旅先で何を楽しみたい？','相談文ができたよ。AIに貼り付けてね！'][n-1]
  if(n===3)$('recap').textContent=[value('destination')||'行き先はおまかせ',value('duration'),checked('interests').join('・')].filter(Boolean).join(' ／ ')
  if(focus){title.focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'})}
 }

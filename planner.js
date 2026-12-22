@@ -286,7 +286,7 @@ function setupViews(){
  $('goPlans').textContent='切り替え ›'
  for(const [id,title,tag] of [['schedule','旅程表','旅の予定をひと目で'],['prepare','旅行準備','持ち物と旅のしおり'],['plans','保存一覧','わたしの旅行プラン']]){
   const hero=node('div','postcard '+id)
-  hero.append(node('h2','',title),node('span','',tag));$('view-'+id).prepend(hero)
+  const caption=node('div','bubble');caption.append(node('h2','',title),node('span','',tag));hero.append(caption);$('view-'+id).prepend(hero)
  }
  const sch=$('tcSchedule'),imp=$('tcImport'),controls=sch.querySelector('.tc-buttons')
  const strip=node('div','tripActions')
