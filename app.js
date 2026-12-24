@@ -148,7 +148,12 @@ $('shareButton').addEventListener('click', async () => {
 });
 
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-  window.addEventListener('load', async () => {try{const reg=await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});let refreshing=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!refreshing){refreshing=true;location.reload();}});const showUpdate=()=>{const el=document.getElementById('tcUpdateBanner');if(el)el.hidden=false;};if(reg.waiting&&navigator.serviceWorker.controller)showUpdate();reg.addEventListener('updatefound',()=>{const w=reg.installing;if(w)w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)showUpdate();});});document.getElementById('tcUpdateButton')?.addEventListener('click',()=>{if(reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'});else reg.update();});reg.update().catch(()=>{});}catch{}});
+  window.addEventListener('load', async () => {try{const reg=await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});let requested=false, controlled=!!navigator.serviceWorker.controller;
+navigator.serviceWorker.addEventListener('controllerchange',()=>{
+  if(requested){location.reload();return;}
+  if(controlled)document.getElementById('tcUpdateBanner').hidden=false;
+  controlled=true;
+});const showUpdate=()=>{const el=document.getElementById('tcUpdateBanner');if(el)el.hidden=false;};if(reg.waiting&&navigator.serviceWorker.controller)showUpdate();reg.addEventListener('updatefound',()=>{const w=reg.installing;if(w)w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)showUpdate();});});document.getElementById('tcUpdateButton')?.addEventListener('click',()=>{if(!confirm('未保存の入力は失われます。更新しますか？'))return;requested=true;if(reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'});else location.reload();});reg.update().catch(()=>{});}catch{}});
 }
 
 
