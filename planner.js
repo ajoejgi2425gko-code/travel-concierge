@@ -180,12 +180,12 @@ function extractJSON(text){const block=text.match(/```(?:json)?\s*([\s\S]*?)```/
 function fromJSON(raw){const out=[];const root=raw.itinerary||raw.schedule||raw.days||[];const days=Array.isArray(root)?root:[];for(const d of days){const day=typeof d==='object'?(d.date||d.day||''):'';const date=dateOK(day)?day:'';const entries=Array.isArray(d.items)?d.items:Array.isArray(d.events)?d.events:Array.isArray(d.schedule)?d.schedule:[];for(const x of entries){if(!x||typeof x!=='object')continue;const title=safe(x.title||x.activity||x.name);if(title)out.push({id:uid(),date:dateOK(x.date)?x.date:date,time:timeOK(x.time)?x.time:'',endTime:timeOK(x.endTime)?x.endTime:'',title,place:safe(x.place||x.location),note:safe(x.note||x.transport)});}}
 if(!out.length&&Array.isArray(root)){for(const x of root){if(!x||typeof x!=='object')continue;const title=safe(x.title||x.activity||x.name);if(title)out.push({id:uid(),date:dateOK(x.date)?x.date:'',time:timeOK(x.time)?x.time:'',endTime:'',title,place:safe(x.place||x.location),note:safe(x.note)});}}return out.slice(0,200);}
 function parseReadable(text){
-const out=[];let inside=false;let seen=false;
+const out=[];const marked=text.includes('【旅程一覧ここから】');let inside=false;
 for(const raw of text.split(/\r?\n/)){
- if(raw.includes('【旅程一覧ここから】')){inside=true;seen=true;continue;}
+ if(raw.includes('【旅程一覧ここから】')){inside=true;continue;}
  if(raw.includes('【旅程一覧ここまで】')){inside=false;break;}
- if(seen&&!inside)continue;
- const line=raw.trim().replace(/^[-*]\s*/, '');
+ if(marked&&!inside)continue;
+ const line=raw.trim().replace(/[０-９：]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/\*\*/g,'').replace(/^[-*]\s*/, '');
  const match=line.match(/^(20\d{2}[-\/.]\d{1,2}[-\/.]\d{1,2}|未定)\s*[|｜]\s*(\d{1,2}:\d{2}|未定)\s*[|｜]\s*([^|｜]+?)(?:\s*[|｜]\s*([^|｜]*))?(?:\s*[|｜]\s*(.*))?$/);
  if(!match)continue;
  const date=match[1]==='未定'?'':match[1].replace(/[\/.]/g,'-').replace(/-(\d)(?=-|$)/g,'-0$1');
@@ -221,7 +221,7 @@ function parseText(text){
  return out;
 }
 function previewImport(){
- const text=$('aiAnswer').value.trim();if(!text){notify('AIの回答を貼り付けてください。',true);return;}
+ let text=$('aiAnswer').value.trim();if(text.includes('【旅程一覧ここから】'))text=text.split('【旅程一覧ここから】')[1].split('【旅程一覧ここまで】')[0].trim();if(!text){notify('AIの回答を貼り付けてください。',true);return;}
  let json=null;try{json=extractJSON(text);}catch{}
  importCandidates=parseReadable(text);
  let method='旅程一覧';if(!importCandidates.length&&json){importCandidates=fromJSON(json);method='以前のJSON形式';}
