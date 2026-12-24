@@ -198,13 +198,13 @@ return out.slice(0,200);
 function parseText(text){
  const p=current(),out=[];let date=p?.start||$('startDate').value||'',dayIndex=0;
  for(let raw of text.replace(/```(?:json)?[\s\S]*?```/gi,'').split(/\r?\n/)){
-  let line=raw.replace(/\*\*/g,'').replace(/^\s*(?:[-*•>]|\d+[.)])\s*/, '').trim();if(!line||/^\|?\s*[-:| ]{3,}\s*\|?$/.test(line))continue;
+  let line=raw.replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/[｜\t]/g,'|').replace(/\*\*/g,'').replace(/^\s*(?:[-*•>]|\d+[.)])\s*/, '').trim();if(!line||/^\|?\s*[-:| ]{3,}\s*\|?$/.test(line))continue;
   const iso=line.match(/(20\d{2})[\/.-](\d{1,2})[\/.-](\d{1,2})/);
   if(iso){const d=`${iso[1]}-${iso[2].padStart(2,'0')}-${iso[3].padStart(2,'0')}`;if(dateOK(d))date=d;}
   const dayMark=line.match(/(?:^|\s)(?:第?\s*(\d+)\s*日目|DAY\s*(\d+))/i);
   if(dayMark){dayIndex=Number(dayMark[1]||dayMark[2]);const base=p?.start||$('startDate').value;if(dateOK(base)&&dayIndex>=1&&dayIndex<=60&&!iso)date=nextDate(base,dayIndex-1);}
-  if(/^\|/.test(line)){
-   const cols=line.split('|').map(x=>x.trim()).filter(Boolean);
+  if(line.includes('|')){
+   const cols=line.replace(/^\||\|$/g,'').split('|').map(x=>x.trim());
    const timeIdx=cols.findIndex(c=>/^([01]?\d|2[0-3])[:：][0-5]\d$/.test(c));
    if(timeIdx>=0){const time=cols[timeIdx].replace('：',':').padStart(5,'0');const title=cols[timeIdx+1]||'';
     if(title&&!/^(予定|内容|場所|活動|時刻|時間)$/.test(title))out.push({id:uid(),date,time,endTime:'',title,place:cols[timeIdx+2]||'',note:cols.slice(timeIdx+3).join(' / ')});
