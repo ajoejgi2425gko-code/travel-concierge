@@ -1,5 +1,5 @@
-const CACHE_NAME = 'travel-concierge-v500-refresh1-audit1-guide1-full1-read2-safe3';
-const CORE_ASSETS = ['./index.html', './style.css', './app.js', './planner.js', './navigation.js', './manifest.webmanifest', './kotora-192.png', './kotora-512.png', './journey.png', './journal.png'];
+const CACHE_NAME = 'travel-concierge-v500-refresh1-audit1-guide1-full1-read2-safe3-trip1';
+const CORE_ASSETS = ['./index.html', './travel.css', './travel.js', './saved.html', './style.css', './app.js', './planner.js', './navigation.js', './manifest.webmanifest', './kotora-192.png', './kotora-512.png', './journey.png', './journal.png'];
 const scope = self.registration.scope;
 const assets = new Set(CORE_ASSETS.map(path => new URL(path, scope).href));
 
